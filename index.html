@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vòng quay học vui</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="wheel-panel" aria-label="Vòng quay">
+      <div class="wheel-shell">
+        <canvas id="wheel" width="720" height="720" aria-label="Vòng quay ngẫu nhiên"></canvas>
+        <canvas id="fireworks" width="720" height="720" aria-hidden="true"></canvas>
+        <div class="pointer" aria-hidden="true"></div>
+        <div class="result-badge" aria-live="polite">
+          <span>Kết quả</span>
+          <strong id="result">--</strong>
+          <small id="translation"></small>
+          <button id="centerSpinButton" class="center-spin-button" type="button" aria-label="Bấm để quay">
+            <span class="icon" aria-hidden="true">▶</span>
+            <span>Quay</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="controls" aria-label="Điều khiển">
+      <div class="title-block">
+        <p class="eyebrow">Learning picker</p>
+        <h1>Vòng quay học vui</h1>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Chọn chế độ">
+        <button id="numberTab" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="numberPanel" data-mode="number">Number</button>
+        <button id="vocabTab" class="tab" type="button" role="tab" aria-selected="false" aria-controls="vocabPanel" data-mode="vocab">Vocabulary</button>
+      </div>
+
+      <form id="settings" class="settings">
+        <div id="numberPanel" class="tab-panel active" role="tabpanel" aria-labelledby="numberTab">
+          <label>
+            <span>Từ số</span>
+            <input id="minNumber" type="number" value="1" inputmode="numeric">
+          </label>
+          <label>
+            <span>Đến số</span>
+            <input id="maxNumber" type="number" value="20" inputmode="numeric">
+          </label>
+        </div>
+
+        <div id="vocabPanel" class="tab-panel" role="tabpanel" aria-labelledby="vocabTab" hidden>
+          <label>
+            <span>Chủ đề</span>
+            <select id="topicSelect" class="topic-native" tabindex="-1" aria-hidden="true"></select>
+            <div class="topic-picker" id="topicPicker">
+              <button id="topicButton" class="topic-button" type="button" aria-haspopup="listbox" aria-expanded="false"></button>
+              <div id="topicMenu" class="topic-menu" role="listbox" hidden></div>
+            </div>
+          </label>
+
+          <div class="inline-fields">
+            <label>
+              <span>Số từ hiện</span>
+              <input id="wordLimit" type="number" min="2" max="80" value="8" inputmode="numeric">
+            </label>
+            <label>
+              <span>Thứ tự</span>
+              <select id="wordOrder">
+                <option value="random">Ngẫu nhiên</option>
+                <option value="top">Từ trên xuống</option>
+                <option value="bottom">Từ dưới lên</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            <span>Từ vựng của bé</span>
+            <div class="vocab-editor">
+              <ol id="vocabLineNumbers" class="line-numbers" aria-hidden="true"></ol>
+              <textarea id="vocabInput" rows="7" spellcheck="false" placeholder="Mỗi dòng một từ. Có thể nhập: apple - quả táo"></textarea>
+            </div>
+          </label>
+
+          <div class="add-topic">
+            <label>
+              <span>Thêm chủ đề</span>
+              <input id="newTopicName" type="text" placeholder="Ví dụ: Toys - Đồ chơi">
+            </label>
+            <button id="addTopicButton" type="button">Thêm</button>
+          </div>
+
+          <button id="speakButton" class="wide-button" type="button" aria-label="Đọc từ vừa quay">
+            <span class="icon" aria-hidden="true">🔊</span>
+            <span>Đọc từ vừa quay</span>
+          </button>
+        </div>
+
+        <label>
+          <span>Tốc độ quay</span>
+          <input id="speed" type="range" min="1" max="10" value="6">
+        </label>
+      </form>
+
+      <div class="actions">
+        <button id="spinButton" class="primary" type="button" aria-label="Quay vòng">
+          <span class="icon" aria-hidden="true">▶</span>
+          <span>Quay</span>
+        </button>
+        <button id="shuffleButton" type="button" aria-label="Đổi màu và trộn vòng quay">
+          <span class="icon" aria-hidden="true">↻</span>
+          <span>Trộn</span>
+        </button>
+      </div>
+
+      <section class="history-panel" aria-label="Lịch sử">
+        <div class="history-head">
+          <h2>Lịch sử</h2>
+          <button id="clearHistory" class="ghost" type="button" aria-label="Xóa lịch sử">×</button>
+        </div>
+        <ol id="history" class="history"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
